@@ -37,7 +37,9 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/armhf.toolchain.cmake -DCMAKE_B
 cmake --build build -j
 ```
 
-产物 `build/Can_Router`：ELF 32-bit ARM EABI5，硬浮点 ABI（VFPv3-D16）。
+产物 `build/Can_Router`：ELF 32-bit ARM EABI5、硬浮点 ABI（VFPv3-D16）、**静态链接**。
+
+工具链默认带 `-static`：目标板的 glibc / libstdc++ 往往比编译机旧（例如报 `GLIBC_2.32 not found`、`GLIBCXX_3.4.29 not found`），动态链接的产物拷上去直接起不来。本项目不用 `getaddrinfo` / `dlopen` / NSS，静态链接没有副作用，产物拷到任何 armhf Linux 都能跑。
 
 想在 x86 上直接调试，去掉 `-DCMAKE_TOOLCHAIN_FILE` 重新配置即可。
 
