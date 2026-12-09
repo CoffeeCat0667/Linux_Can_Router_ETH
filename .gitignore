@@ -1,0 +1,14 @@
+# 构建目录（本地、CLion、各类 IDE）
+build/
+build-*/
+cmake-build-*/
+
+# IDE 工程文件
+.idea/
+.vscode/
+*.user
+
+# 编译产物
+*.o
+*.a
+*.so
